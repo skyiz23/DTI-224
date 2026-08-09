@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>How Far From University?</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #eeeeee; padding: 30px; }
+    .box { background-color: white; max-width: 460px; margin: 0 auto; padding: 25px 30px; border: 1px solid #ccc; border-radius: 6px; }
+    h1 { font-size: 24px; margin-bottom: 10px; }
+    p.note { font-size: 14px; color: #555; }
+    button { padding: 8px 18px; font-size: 15px; cursor: pointer; margin-top: 10px; }
+    #result { margin-top: 18px; font-size: 17px; line-height: 1.6; }
+    .error { font-size: 15px; color: #c0392b; }
+    .backRow { max-width: 460px; margin: 0 auto 25px auto; }
+  </style>
+</head>
+<body>
+
+  <div class="backRow">
+    <button onclick="goBack()">&larr; Back</button>
+  </div>
+
+  <div class="box">
+    <h1>How Far From University?</h1>
+    <p class="note">
+      This uses the Browser's Geolocation API to find your current
+      location, then calculates straight-line distance to the university
+      using: Distance = sqrt(x&sup2; + y&sup2;)
+    </p>
+
+    <button onclick="findDistance()">Find My Distance</button>
+
+    <p id="result"></p>
+  </div>
+
+  <script>
+    // BOM: send the browser back to the previous page
+    function goBack() {
+      window.history.back();
+    }
+
+    // Set this to your university's coordinates
+    const universityLat = 13.6008; // example: Assumption University, Bang Na
+    const universityLng = 100.6247;
+
+    function findDistance() {
+      var resultEl = document.getElementById("result");
+
+      // validation: check the browser actually supports geolocation
+      if (!navigator.geolocation) {
+        resultEl.innerHTML =
+          '<span class="error">Geolocation is not supported by this browser.</span>';
+        return;
+      }
+
+      resultEl.innerHTML = "Getting your location...";
+
+      navigator.geolocation.getCurrentPosition(
+        function (position) {
+          var userLat = position.coords.latitude;
+          var userLng = position.coords.longitude;
+
+          // convert the lat/lng difference into approximate kilometers
+          // 1 degree of latitude ~= 111 km
+          // 1 degree of longitude ~= 111 km * cos(latitude)
+          var x = (userLat - universityLat) * 111;
+          var y = (userLng - universityLng) * 111 * Math.cos(userLat * Math.PI / 180);
+
+          var distance = Math.sqrt((x * x) + (y * y));
+
+          resultEl.innerHTML =
+            "Your location: " + userLat.toFixed(4) + ", " + userLng.toFixed(4) + "<br>" +
+            "Distance from university: " + distance.toFixed(2) + " km";
+        },
+        function (error) {
+          // validation: handle permission denied / unavailable / timeout
+          var message = "Unable to retrieve your location.";
+          if (error.code === error.PERMISSION_DENIED) {
+            message = "Location permission was denied. Please allow location access and try again.";
+          } else if (error.code === error.POSITION_UNAVAILABLE) {
+            message = "Location information is unavailable.";
+          } else if (error.code === error.TIMEOUT) {
+            message = "The request to get your location timed out.";
+          }
+          resultEl.innerHTML = '<span class="error">' + message + '</span>';
+        }
+      );
+    }
+  </script>
+
+</body>
+</html>

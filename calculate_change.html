@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculate Change</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eeeeee;
+      padding: 30px;
+    }
+    .box {
+      background-color: white;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 25px 30px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      width: 150px;
+      padding: 5px;
+      font-size: 15px;
+    }
+    button {
+      padding: 6px 16px;
+      font-size: 15px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 18px;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>Calculate Change</h1>
+
+    <label>Enter Amount:</label>
+    <input type="text" id="amountInput" value="874">
+    <button onclick="calculateChange()">Submit</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculateChange() {
+      // start with the amount the user entered
+      let amount = Number(document.getElementById("amountInput").value);
+
+      // Thai currency denominations, largest to smallest
+      const denominations = [1000, 500, 100, 50, 20, 10, 5, 1];
+
+      let output = "";
+
+      // for loop: go through every denomination
+      for (let i = 0; i < denominations.length; i++) {
+        let value = denominations[i];
+        let count = 0;
+
+        // while loop: keep subtracting this denomination
+        // from the amount as long as it still fits
+        while (amount >= value) {
+          amount -= value;
+          count++;
+        }
+
+        // only show denominations that were actually used
+        if (count > 0) {
+          output += count + " of &#3647;" + value + "<br>";
+        }
+      }
+
+      document.getElementById("result").innerHTML = output;
+    }
+  </script>
+
+</body>
+</html>

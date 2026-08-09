@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Measurement Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eeeeee;
+      padding: 30px;
+    }
+    .box {
+      background-color: white;
+      max-width: 480px;
+      margin: 0 auto 25px auto;
+      padding: 25px 30px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+    label {
+      display: inline-block;
+      width: 110px;
+    }
+    input[type="text"] {
+      width: 150px;
+      padding: 5px;
+      font-size: 15px;
+    }
+    button {
+      padding: 6px 16px;
+      font-size: 15px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 12px;
+      font-size: 16px;
+    }
+    select {
+      padding: 5px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Measurement Converter</h1>
+
+  <!-- ===================== LENGTH ===================== -->
+  <div class="box">
+    <h2>Length (Inch &rarr; Centimeter)</h2>
+    <label>Enter Inch:</label>
+    <input type="text" id="lengthInput" value="3">
+    <button onclick="convertLength()">Submit</button>
+    <p class="result" id="lengthResult"></p>
+  </div>
+
+  <!-- ===================== HEIGHT ===================== -->
+  <div class="box">
+    <h2>Height (Feet + Inch &rarr; Centimeter)</h2>
+    <label>Feet:</label>
+    <input type="text" id="heightFeet" value="5">
+    <br><br>
+    <label>Inch:</label>
+    <input type="text" id="heightInch" value="7">
+    <button onclick="convertHeight()">Submit</button>
+    <p class="result" id="heightResult"></p>
+  </div>
+
+  <!-- ===================== TEMPERATURE ===================== -->
+  <div class="box">
+    <h2>Temperature</h2>
+    <label>Enter Value:</label>
+    <input type="text" id="tempInput" value="98.6">
+    <br><br>
+    <label>Convert:</label>
+    <select id="tempDirection">
+      <option value="FtoC">Fahrenheit &rarr; Celsius</option>
+      <option value="CtoF">Celsius &rarr; Fahrenheit</option>
+    </select>
+    <button onclick="convertTemp()">Submit</button>
+    <p class="result" id="tempResult"></p>
+  </div>
+
+  <!-- ===================== AREA ===================== -->
+  <div class="box">
+    <h2>Area (Square Feet &rarr; Square Meter)</h2>
+    <label>Enter Sq Ft:</label>
+    <input type="text" id="areaInput" value="100">
+    <button onclick="convertArea()">Submit</button>
+    <p class="result" id="areaResult"></p>
+  </div>
+
+  <script>
+    // ---------- LENGTH: inch to cm ----------
+    function convertLength() {
+      var inch = document.getElementById("lengthInput").value;
+      var cm = inch * 2.54;
+      document.getElementById("lengthResult").innerHTML =
+        "Equal to " + cm.toFixed(2) + " cm";
+    }
+
+    // ---------- HEIGHT: feet+inch to cm ----------
+    function convertHeight() {
+      var feet = document.getElementById("heightFeet").value;
+      var inch = document.getElementById("heightInch").value;
+      var totalInches = (feet * 12) + Number(inch);
+      var cm = totalInches * 2.54;
+      document.getElementById("heightResult").innerHTML =
+        "Equal to " + cm.toFixed(2) + " cm";
+    }
+
+    // ---------- TEMPERATURE: F <-> C ----------
+    function convertTemp() {
+      var value = Number(document.getElementById("tempInput").value);
+      var direction = document.getElementById("tempDirection").value;
+      var result;
+
+      if (direction === "FtoC") {
+        result = (value - 32) * 5 / 9;
+        document.getElementById("tempResult").innerHTML =
+          "Equal to " + result.toFixed(2) + " °C";
+      } else {
+        result = (value * 9 / 5) + 32;
+        document.getElementById("tempResult").innerHTML =
+          "Equal to " + result.toFixed(2) + " °F";
+      }
+    }
+
+    // ---------- AREA: sq ft to sq m ----------
+    function convertArea() {
+      var sqft = document.getElementById("areaInput").value;
+      var sqm = sqft * 0.092903;
+      document.getElementById("areaResult").innerHTML =
+        "Equal to " + sqm.toFixed(2) + " m&sup2;";
+    }
+  </script>
+
+</body>
+</html>
